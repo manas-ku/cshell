@@ -1,15 +1,16 @@
 #include <iostream>
 #include <string>
+#include "parser.h"
+#include "executor.h"
 using namespace std;
 
 int main(){
-    while(true){
+    string line;
+    cout<<"> ";
+    while(getline(cin, line)){
+        vector<Command> commands = parse(line);
+        execute(commands);
+
         cout<<"> ";
-        string line;
-        // using getline instead of cin because we need to take whole line as input
-        getline(cin, line);
-        if(line=="exit"){
-            return 0;
-        }
     }
 }
