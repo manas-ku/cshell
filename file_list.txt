@@ -1,0 +1,21 @@
+ Volume in drive C is OS
+ Volume Serial Number is 22BA-C8A6
+
+ Directory of C:\Users\manas\cshell
+
+03-10-2025  07:49 PM    <DIR>          .
+02-10-2025  04:22 PM    <DIR>          ..
+02-10-2025  04:21 PM                28 .gitattributes
+02-10-2025  04:15 PM                42 .gitignore
+02-10-2025  04:24 PM    <DIR>          .vscode
+02-10-2025  06:50 PM               515 builtins.cpp
+02-10-2025  06:47 PM               119 builtins.h
+03-10-2025  07:49 PM           270,894 cshell.exe
+03-10-2025  07:45 PM             3,446 executor.cpp
+02-10-2025  05:00 PM               109 executor.h
+03-10-2025  07:49 PM                 0 file_list.txt
+03-10-2025  07:46 PM               296 main.cpp
+03-10-2025  07:39 PM             2,118 parser.cpp
+03-10-2025  07:49 PM               261 parser.h
+              11 File(s)        277,828 bytes
+               3 Dir(s)  282,347,532,288 bytes free
