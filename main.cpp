@@ -105,7 +105,7 @@ int main() {
         history_index = -1;
 
         std::vector<Command> commands = parse(current_command);
-        execute(commands);
+        execute(commands, history);
     }
     
     return 0;

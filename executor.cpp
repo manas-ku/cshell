@@ -10,6 +10,8 @@ void execute(const std::vector<Command>& commands) {
     if(commands.empty() || commands[0].executable.empty()) {
         return;
     }
+    
+    // Check for built-in commands (these don't support piping)
     if(commands[0].executable == "cd") {
         builtin_cd(commands[0]);
         return;
@@ -18,12 +20,48 @@ void execute(const std::vector<Command>& commands) {
         builtin_exit(commands[0]);
         return;
     }
-    if(commands[0].executable=="cls"){
+    if(commands[0].executable == "cls"){
         builtin_cls(commands[0]);
         return;
     }
-    if(commands[0].executable=="ls"){
+    if(commands[0].executable == "ls"){
         builtin_ls(commands[0]);
+        return;
+    }
+    if(commands[0].executable == "echo"){
+        builtin_echo(commands[0]);
+        return;
+    }
+    if(commands[0].executable == "pwd"){
+        builtin_pwd(commands[0]);
+        return;
+    }
+    if(commands[0].executable == "mkdir"){
+        builtin_mkdir(commands[0]);
+        return;
+    }
+    if(commands[0].executable == "rmdir"){
+        builtin_rmdir(commands[0]);
+        return;
+    }
+    if(commands[0].executable == "cat"){
+        builtin_cat(commands[0]);
+        return;
+    }
+    if(commands[0].executable == "grep"){
+        builtin_grep(commands[0]);
+        return;
+    }
+    if(commands[0].executable == "help"){
+        builtin_help(commands[0]);
+        return;
+    }
+    if(commands[0].executable == "set"){
+        builtin_set(commands[0]);
+        return;
+    }
+    if(commands[0].executable == "env"){
+        builtin_env(commands[0]);
         return;
     }
 
@@ -97,4 +135,20 @@ void execute(const std::vector<Command>& commands) {
         WaitForSingleObject(handle, INFINITE);
         CloseHandle(handle);
     }
+}
+
+// Overloaded version that accepts history for the history command
+void execute(const std::vector<Command>& commands, const std::vector<std::string>& history) {
+    if(commands.empty() || commands[0].executable.empty()) {
+        return;
+    }
+    
+    // Special handling for history command
+    if(commands[0].executable == "history"){
+        builtin_history(commands[0], history);
+        return;
+    }
+    
+    // For all other commands, use the regular execute function
+    execute(commands);
 }
